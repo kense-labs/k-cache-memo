@@ -12,5 +12,9 @@ fn main() {
     let bad = cache_memo::memoize(bad_m, 4);
     assert(!bad.ok && bad.rc == 1);
     assert(cache_memo::memo_diagnostic(bad.rc) == "invalid memo table capacity");
+    // edge coverage
+    assert(cache_memo::memoize(m, 5).ok);
+    let r3 = cache_memo::memoize(m, 6);
+    assert(r3.ok && !r3.hit && m.cursor == 1 && m.len == 2);
     print("E2E OK");
 }
