@@ -1,7 +1,7 @@
 namespace cache_memo;
 
 import std;
-import .internal.core;
+import .internal.cache_memo_core;
 
 struct MemoTable {
     cap:    i64    = 4,
@@ -35,7 +35,7 @@ fn memoize(m: MemoTable&, arg: i64) -> MemoResult {
             return MemoResult { ok: true, rc: 0, value: m.outs[i], hit: true };
         }
     }
-    let val = core::target_fn(arg);
+    let val = cache_memo_core::target_fn(arg);
     m.misses += 1;
     if m.len < m.cap {
         m.args[m.len] = arg;

@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_memo_core;
 
 import std;
 
