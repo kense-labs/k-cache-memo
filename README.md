@@ -1,6 +1,6 @@
 # k-cache-memo
 
-K0696 · 函数记忆化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0696 · 函数记忆化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有界函数记忆化表，缓存确定性函数计算结果并统计命中/重算次数，超容量采用环形槽位覆盖避免无界增长。
 
@@ -11,7 +11,7 @@ K0696 · 函数记忆化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_memo;`：
 
 ```sh
-k add kense-labs/k-cache-memo --version "^0.1.0"
+k add kense-labs/k-cache-memo --version "^0.1.1"
 k lock
 k audit
 ```
