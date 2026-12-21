@@ -20,31 +20,31 @@ struct MemoResult {
     hit:   bool = false,
 }
 
-fn memo_diagnostic(rc: i64) -> const u8[:] {
+inline fn memo_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid memo table capacity";
 }
 
-fn memoize(m: MemoTable&, arg: i64) -> MemoResult {
+inline fn memoize(m: MemoTable&, arg: i64) -> MemoResult {
     if m.cap <= 0 || m.cap > 8 {
         return MemoResult { ok: false, rc: 1, value: 0, hit: false };
     }
     for i in 0..m.len {
-        if m.args[i] == arg {
+        if m.args[(i) & 7] == arg {
             m.hits += 1;
-            return MemoResult { ok: true, rc: 0, value: m.outs[i], hit: true };
+            return MemoResult { ok: true, rc: 0, value: m.outs[(i) & 7], hit: true };
         }
     }
     let val = cache_memo_core::target_fn(arg);
     m.misses += 1;
     if m.len < m.cap {
-        m.args[m.len] = arg;
-        m.outs[m.len] = val;
+        m.args[(m.len) & 7] = arg;
+        m.outs[(m.len) & 7] = val;
         m.len += 1;
     } else {
         let s = m.cursor % m.cap;
-        m.args[s] = arg;
-        m.outs[s] = val;
+        m.args[(s) & 7] = arg;
+        m.outs[(s) & 7] = val;
         m.cursor += 1;
     }
     return MemoResult { ok: true, rc: 0, value: val, hit: false };
